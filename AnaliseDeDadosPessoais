@@ -1,0 +1,66 @@
+import java.util.Locale;
+import java.util.Scanner;
+
+public class AnaliseDePessoas {
+
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        Scanner scanner = new Scanner(System.in);
+
+        final int TOTAL_PESSOAS = 5;
+
+        int contadorIdadeSuperior50 = 0;
+        double somaAlturas10a20 = 0.0;
+        int contadorPessoas10a20 = 0;
+        int contadorPesoInferior40 = 0;
+
+        for (int i = 1; i <= TOTAL_PESSOAS; i++) {
+            System.out.println("\n--- Dados da " + i + "ª pessoa ---");
+
+            System.out.print("Digite a idade: ");
+            int idade = scanner.nextInt();
+
+            System.out.print("Digite a altura (m): ");
+            double altura = scanner.nextDouble();
+
+            System.out.print("Digite o peso (kg): ");
+            double peso = scanner.nextDouble();
+
+            if (idade > 50) {
+                contadorIdadeSuperior50++;
+            }
+
+            if (idade >= 10 && idade <= 20) {
+                somaAlturas10a20 += altura;
+                contadorPessoas10a20++;
+            }
+
+            if (peso < 40) {
+                contadorPesoInferior40++;
+            }
+        }
+
+        double mediaAlturas = 0.0;
+        if (contadorPessoas10a20 > 0) {
+            mediaAlturas = somaAlturas10a20 / contadorPessoas10a20;
+        }
+
+        double porcentagemPesoInferior40 = ((double) contadorPesoInferior40 / TOTAL_PESSOAS) * 100.0;
+
+        System.out.println("\n");
+        System.out.println("RELATÓRIO DA ANÁLISE");
+        System.out.println("");
+        System.out.println("✓ Pessoas com idade superior a 50 anos: " + contadorIdadeSuperior50);
+
+        if (contadorPessoas10a20 > 0) {
+            System.out.printf("✓ Média de altura (pessoas de 10 a 20 anos): %.2f m\n", mediaAlturas);
+        } else {
+            System.out.println("✓ Média de altura (pessoas de 10 a 20 anos): Nenhuma pessoa nesta faixa.");
+        }
+
+        System.out.printf("✓ Porcentagem de pessoas com peso < 40 kg: %.2f%%\n", porcentagemPesoInferior40);
+        System.out.println("");
+
+        scanner.close();
+    }
+}
